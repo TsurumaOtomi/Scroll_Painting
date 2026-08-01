@@ -1,0 +1,42 @@
+[
+  {
+    "season": "spring",
+    "music": [
+      {
+        "name": "立春（琵琶版）",
+        "file": "assets/music/spring_wind.wav",
+        "volume": 0.3
+      }
+    ]
+  },
+  {
+    "season": "summer",
+    "music": [
+      {
+        "name": "听雨",
+        "file": "assets/music/summer_insects.wav",
+        "volume": 0.3
+      }
+    ]
+  },
+  {
+    "season": "autumn",
+    "music": [
+      {
+        "name": "三秋梦合",
+        "file": "assets/music/autumn_leaves.wav",
+        "volume": 0.3
+      }
+    ]
+  },
+  {
+    "season": "winter",
+    "music": [
+      {
+        "name": "月下",
+        "file": "assets/music/winter_snow.wav",
+        "volume": 0.3
+      }
+    ]
+  }
+]

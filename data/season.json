@@ -1,0 +1,71 @@
+{
+  "spring": {
+    "plant": {
+      "name": "垂柳",
+      "image": "assets/images/willow_tree.png",
+      "animation_details": {
+        "sway": true,
+        "new_buds": true,
+        "wind_effect": true
+      }
+    },
+    "colors": {
+      "main": "#A8D8B9",
+      "accent": "#FFFACD"
+    },
+    "particles": ["flower_petals", "new_buds_sprouting", "gentle_breeze"],
+    "visual_effects": ["ink_smudge", "moving_clouds", "light_change"]
+  },
+  "summer": {
+    "plant": {
+      "name": "梧桐/杨树",
+      "image": "assets/images/plane_tree.png",
+      "animation_details": {
+        "leaf_shake": true,
+        "sun_through_leaves": true,
+        "breeze_effect": true
+      }
+    },
+    "colors": {
+      "main": "#36454F",
+      "accent": "#ADD8E6"
+    },
+    "particles": ["sun_rays", "tree_shadows", "cool_breeze"],
+    "visual_effects": ["ink_smudge", "moving_clouds", "light_change"]
+  },
+  "autumn": {
+    "plant": {
+      "name": "银杏",
+      "image": "assets/images/ginkgo_tree.png",
+      "animation_details": {
+        "leaves_yellowing": true,
+        "leaves_falling": true,
+        "wind_flow": true
+      }
+    },
+    "colors": {
+      "main": "#FFD700",
+      "accent": "#FF7F50",
+      "tertiary": "#8B4513"
+    },
+    "particles": ["falling_leaves", "warm_glow"],
+    "visual_effects": ["ink_smudge", "moving_clouds", "light_change"]
+  },
+  "winter": {
+    "plant": {
+      "name": "腊梅",
+      "image": "assets/images/winter_plum.png",
+      "animation_details": {
+        "plum_blossom": true,
+        "snowflakes": true,
+        "winter_mist": true
+      }
+    },
+    "colors": {
+      "main": "#6A7B8B",
+      "accent": "#F5F5DC"
+    },
+    "particles": ["snowflakes_falling", "moonlight"],
+    "visual_effects": ["ink_smudge", "moving_clouds", "light_change"]
+  }
+}

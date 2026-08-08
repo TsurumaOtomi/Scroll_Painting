@@ -5,102 +5,138 @@
       "name": "立春",
       "title": "春回大地",
       "season": "spring",
-      "scene": "冰雪消融，柳枝吐芽，小草破土而出。",
-      "body": "春天苏醒，小草生长，恢复活力。",
-      "emotion": "告别冬日沉闷，感受新生的希望与轻盈。",
-      "method": "多到户外走走，伸展身体，让心情随春风慢慢舒展。",
-      "animation": "grass_grow",
-      "hotspot_hint": "点击破土的小草",
-      "cultural_knowledge": "????????????????????",
-      "body_change": "春天苏醒，小草生长，恢复活力。",
-      "health_advice": "?????????????????????",
-      "emotion_change": "告别冬日沉闷，感受新生的希望与轻盈。",
-      "emotion_method": "多到户外走走，伸展身体，让心情随春风慢慢舒展。"
+      "is_festival": false,
+      "term_lines": [
+        "立春代表春天来了，\n暖风融化冬日冰雪，\n小草小树悄悄发芽。"
+      ],
+      "body_lines": [
+        "天气慢慢变得暖和，\n我们容易犯困想睡，\n不要急着脱掉厚衣。"
+      ],
+      "mood_lines": [
+        "春天容易让人犯懒，\n多到户外晒晒太阳，\n让自己重新有活力。"
+      ],
+      "animation": "grass_grow"
     },
     {
       "id": "chunfen",
       "name": "春分",
       "title": "昼夜均分",
       "season": "spring",
-      "scene": "天地平衡，日月同辉，万物和谐生长。",
-      "body": "昼夜平衡，学习保持情绪稳定。",
-      "emotion": "像白昼与黑夜一样，找到内心的均衡与从容。",
-      "method": "深呼吸，数数心跳，让急躁与焦虑慢慢归于平静。",
-      "animation": "sun_moon",
-      "hotspot_hint": "点击日月",
-      "cultural_knowledge": "????????????????????",
-      "body_change": "昼夜平衡，学习保持情绪稳定。",
-      "health_advice": "?????????????????????",
-      "emotion_change": "像白昼与黑夜一样，找到内心的均衡与从容。",
-      "emotion_method": "深呼吸，数数心跳，让急躁与焦虑慢慢归于平静。"
+      "is_festival": false,
+      "term_lines": [
+        "春分白天黑夜一样长，\n春风吹开遍地小花，\n到处都是勃勃生机。"
+      ],
+      "body_lines": [
+        "一早一晚温差很大，\n容易上火也会感冒，\n早睡早起多喝温水。"
+      ],
+      "mood_lines": [
+        "情绪会有起伏变化，\n学习玩耍松紧有度，\n保持心态平和开心。"
+      ],
+      "animation": "sun_moon"
+    },
+    {
+      "id": "qingming",
+      "name": "清明",
+      "title": "气清景明",
+      "season": "spring",
+      "is_festival": true,
+      "festival_highlight": "清明既是节气也是传统节日。",
+      "term_lines": [
+        "春雨洒落草木欣欣向荣，\n人们踏青出游感受春光。"
+      ],
+      "body_lines": [
+        "雨水增多湿气较重，\n早晚温差仍需要留意，\n多到户外适度活动身体。"
+      ],
+      "mood_lines": [
+        "春日景象让人心情舒展，\n学会怀念也珍惜当下，\n亲近自然放松自己情绪。"
+      ],
+      "animation": "petals_fall"
     },
     {
       "id": "lixia",
       "name": "立夏",
       "title": "万物并秀",
       "season": "summer",
-      "scene": "绿树成荫，蝉鸣初起，阳光洒满大地。",
-      "body": "天气变热，学会控制急躁。",
-      "emotion": "夏日易心烦，学会在热情中保持一份清凉。",
-      "method": "喝温水、慢说话、做几次缓慢伸展，让心火慢慢降下。",
-      "animation": "leaves_sway",
-      "hotspot_hint": "点击摇曳的树叶",
-      "cultural_knowledge": "???????????????????",
-      "body_change": "天气变热，学会控制急躁。",
-      "health_advice": "??????????????????",
-      "emotion_change": "夏日易心烦，学会在热情中保持一份清凉。",
-      "emotion_method": "喝温水、慢说话、做几次缓慢伸展，让心火慢慢降下。"
+      "is_festival": false,
+      "term_lines": [
+        "立夏告诉我们夏天到啦，\n太阳变得热辣起来，\n雷雨会经常来做客。"
+      ],
+      "body_lines": [
+        "气温升高出汗变多，\n容易不想吃饭没力气，\n少喝冷饮多多喝水。"
+      ],
+      "mood_lines": [
+        "天气渐热心里易烦躁，\n遇到事情不要着急，\n试着让自己静下来。"
+      ],
+      "animation": "leaves_sway"
     },
     {
       "id": "xiaoshu",
       "name": "小暑",
       "title": "荷风送香",
       "season": "summer",
-      "scene": "暑气渐盛，荷花盛开，清风徐来。",
-      "body": "炎热天气，保持清爽心态。",
-      "emotion": "不因炎热而烦躁，像荷叶上的水珠一样轻盈。",
-      "method": "找一处阴凉，闭目养神，想象清风拂过面颊。",
-      "animation": "petals_fall",
-      "hotspot_hint": "点击飘落的花瓣",
-      "cultural_knowledge": "???????????????????",
-      "body_change": "炎热天气，保持清爽心态。",
-      "health_advice": "??????????????????",
-      "emotion_change": "不因炎热而烦躁，像荷叶上的水珠一样轻盈。",
-      "emotion_method": "找一处阴凉，闭目养神，想象清风拂过面颊。"
+      "is_festival": false,
+      "term_lines": [
+        "小暑开始天气变闷热，\n雨水多多草木茂盛，\n夏天的热气慢慢变浓。"
+      ],
+      "body_lines": [
+        "身上总是容易出汗，\n经常觉得浑身疲惫，\n好好休息注意防暑。"
+      ],
+      "mood_lines": [
+        "闷热容易让人发脾气，\n听听轻松好听的音乐，\n把烦躁的心情放平稳。"
+      ],
+      "animation": "petals_fall"
     },
     {
       "id": "liqiu",
       "name": "立秋",
       "title": "金风玉露",
       "season": "autumn",
-      "scene": "暑去凉来，层林尽染，天高云淡。",
-      "body": "安静沉淀，专注成长。",
-      "emotion": "像秋叶一样，懂得放下，也懂得收获。",
-      "method": "整理书桌或房间，在安静中回顾自己的成长。",
-      "animation": "leaves_fall",
-      "hotspot_hint": "点击飘落的秋叶",
-      "cultural_knowledge": "??????????????????",
-      "body_change": "安静沉淀，专注成长。",
-      "health_advice": "??????????????????",
-      "emotion_change": "像秋叶一样，懂得放下，也懂得收获。",
-      "emotion_method": "整理书桌或房间，在安静中回顾自己的成长。"
+      "is_festival": false,
+      "term_lines": [
+        "立秋就是秋天的开始，\n炎热天气慢慢走开，\n花草树木慢慢收敛。"
+      ],
+      "body_lines": [
+        "早晚吹风会有点凉，\n嗓子、皮肤容易发干，\n记得平时多喝温水。"
+      ],
+      "mood_lines": [
+        "秋天容易提不起兴致，\n多看看美丽的秋景，\n静下心做好手头小事。"
+      ],
+      "animation": "leaves_fall"
+    },
+    {
+      "id": "qiufen",
+      "name": "秋分",
+      "title": "秋高气爽",
+      "season": "autumn",
+      "is_festival": false,
+      "term_lines": [
+        "秋分白天黑夜又一样长，\n秋高气爽景色很美，\n树叶变黄果实成熟。"
+      ],
+      "body_lines": [
+        "昼夜温差会越来越大，\n天气转凉及时加衣服，\n多多运动强健身体。"
+      ],
+      "mood_lines": [
+        "适合安安静静沉淀自己，\n静下心来读读书看看书，\n享受秋天平和的时光。"
+      ],
+      "animation": "leaves_fall"
     },
     {
       "id": "dongzhi",
       "name": "冬至",
       "title": "一阳初生",
       "season": "winter",
-      "scene": "昼短夜长，瑞雪纷飞，天地静穆。",
-      "body": "休息蓄力，等待新的开始。",
-      "emotion": "在最长的夜里，学会与自己温柔相处。",
-      "method": "早点休息，泡一杯热饮，把明天的新希望悄悄种下。",
-      "animation": "snow_fall",
-      "hotspot_hint": "点击月光下的雪花",
-      "cultural_knowledge": "??????????????????????",
-      "body_change": "休息蓄力，等待新的开始。",
-      "health_advice": "????????????????",
-      "emotion_change": "在最长的夜里，学会与自己温柔相处。",
-      "emotion_method": "早点休息，泡一杯热饮，把明天的新希望悄悄种下。"
+      "is_festival": true,
+      "festival_highlight": "冬至既是节气也是传统节日。",
+      "term_lines": [
+        "冬至既是节气也是传统节日，\n这天白天最短夜晚最长，\n古时阖家团聚庆贺佳节。"
+      ],
+      "body_lines": [
+        "寒气很重气温大幅下降，\n做好保暖注意增添衣物，\n充足睡眠积攒身体能量。"
+      ],
+      "mood_lines": [
+        "昼短夜长容易心情低落，\n沉淀自我安心积蓄力量，\n心怀期待静待春日到来。"
+      ],
+      "animation": "snow_fall"
     }
   ]
 }

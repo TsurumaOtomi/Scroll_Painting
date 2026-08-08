@@ -44,7 +44,7 @@ class TermScene(Scene):
         self.transition = InkTransition()
         self.subtitle_font = find_chinese_font(22)
         self.painting_rect = pygame.Rect(40, 36, DESIGN_WIDTH - 80, int(DESIGN_HEIGHT * 0.74))
-        panel_rect = pygame.Rect(0, 0, 390, 292)
+        panel_rect = pygame.Rect(0, 0, 420, 452)
         panel_rect.x = DESIGN_WIDTH - panel_rect.width - 34
         panel_rect.y = self.painting_rect.bottom - panel_rect.height - 18
         self.interactive_panel = InteractivePanel(season_manager, panel_rect, self.subtitle_font)
@@ -63,16 +63,15 @@ class TermScene(Scene):
         self.interactive_panel.set_term(self.term_data)
         self.text.set_content(
             f"{self.term_data.get('name', '')} · {self.term_data.get('title', '')}",
-            self.term_data.get("body", ""),
-            self.term_data.get("emotion", ""),
-            self.term_data.get("method", ""),
+            "\n".join(self.term_data.get("term_lines") or [self.term_data.get("scene", "")]),
+            "\n".join(self.term_data.get("mood_lines") or [self.term_data.get("emotion", "")]),
+            "\n".join(self.term_data.get("body_lines") or [self.term_data.get("body", "")]),
         )
         self.scene_time = 0.0
         self.spawn_clock = 0.0
         self.particles.particles.clear()
         self.transition.active = False
         self.transition.progress = 0.0
-        self.transition.start_in()
         self.hover_return = False
         self.music_manager.play_seasonal_music(self.current_season)
 
@@ -134,39 +133,32 @@ class TermScene(Scene):
         surface.blit(title, (58, 40))
         surface.blit(subtitle, (58, 76))
 
-        panel_alpha = 255
-        if self.transition.active:
-            progress = max(0.0, min(1.0, self.transition.progress))
-            if self.transition.mode == "out":
-                panel_alpha = int(255 * (1.0 - progress))
-            else:
-                panel_alpha = int(255 * progress)
-
         self._return_rect = draw_return_hint(surface, self.return_font, self.hover_return)
         self.text.draw(surface)
-        self.interactive_panel.draw(surface, alpha=panel_alpha)
+        self.interactive_panel.draw(surface)
         self.transition.draw(surface)
 
     def handle_event(self, event: pygame.event.Event) -> Optional[str]:
         if self.transition.active:
             return None
 
-        if event.type in (pygame.MOUSEMOTION, pygame.MOUSEBUTTONDOWN):
+        panel_event = event
+        if hasattr(event, "pos"):
             logical_pos = self.manager.app.scaling.screen_to_logical(event.pos)
-            logical_event = pygame.event.Event(event.type, {**event.dict, "pos": logical_pos})
-        else:
-            logical_event = event
+            panel_event = pygame.event.Event(event.type, {**event.dict, "pos": logical_pos})
 
-        if self.interactive_panel.handle_event(logical_event):
+        if self.interactive_panel.handle_event(panel_event):
             return None
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._return_home()
             return None
         if event.type == pygame.MOUSEMOTION:
-            self.hover_return = self._return_rect.collidepoint(logical_event.pos)
+            logical = self.manager.app.scaling.screen_to_logical(event.pos)
+            self.hover_return = self._return_rect.collidepoint(logical)
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self._return_rect.collidepoint(logical_event.pos):
+            logical = self.manager.app.scaling.screen_to_logical(event.pos)
+            if self._return_rect.collidepoint(logical):
                 self._return_home()
         return None
 

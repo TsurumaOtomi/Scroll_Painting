@@ -6,7 +6,7 @@ import os
 import sys
 import traceback
 
-import pygame
+import pygame 
 
 from modules.ending_scene import EndingScene
 from modules.home_scene import HomeScene
@@ -18,7 +18,7 @@ from modules.season_manager import SeasonManager
 from modules.term_scene import TermScene
 
 
-TITLE = "二十四节气・顺时养心"
+TITLE = "节气欢乐汇：探寻节气里的传统节日与四时生活"
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 FPS = 60

@@ -334,6 +334,11 @@ class Hotspot:
     rect: pygame.Rect
     label: str
     hint_shape: str = "circle"
+    style: str = "tree"
+    clickable: bool = True
+    season: str = "spring"
+    tree_x: int = 0
+    tree_scale: float = 0.85
 
 
 def draw_ink_border(surface: pygame.Surface, alpha: int = 40) -> None:
@@ -363,3 +368,60 @@ def draw_glow_hint(surface: pygame.Surface, x: int, y: int, radius: int = 30, pu
         alpha = 40 - i * 10
         pygame.draw.circle(s, (255, 240, 200, alpha), (r + 5, r + 5), r - i * 5)
     surface.blit(s, (x - r - 5, y - r - 5))
+
+
+def draw_lantern(
+    surface: pygame.Surface,
+    target_rect: pygame.Rect,
+    text: str,
+    font: pygame.font.Font,
+    hover: bool = False,
+    visited: bool = False,
+) -> pygame.Rect:
+    """红色节日风灯笼按钮，用于清明、冬至等特殊节气。"""
+    cx, cy = target_rect.center
+    w, h = target_rect.width, target_rect.height
+    body_color = (210, 45, 38) if hover else (185, 38, 32)
+    if visited:
+        body_color = (160, 50, 45)
+    rim_color = (240, 190, 80)
+    tassel_color = (220, 60, 50)
+
+    body_rect = pygame.Rect(cx - w // 2, cy - h // 2 + 4, w, h - 10)
+    pygame.draw.ellipse(surface, body_color, body_rect)
+    pygame.draw.ellipse(surface, rim_color, body_rect, 2)
+    cap_rect = pygame.Rect(cx - w // 4, body_rect.top - 6, w // 2, 10)
+    pygame.draw.rect(surface, rim_color, cap_rect, border_radius=3)
+    pygame.draw.line(surface, rim_color, (cx, cap_rect.top - 4), (cx, cap_rect.top - 12), 2)
+    pygame.draw.line(surface, tassel_color, (cx - 4, body_rect.bottom), (cx - 6, body_rect.bottom + 14), 2)
+    pygame.draw.line(surface, tassel_color, (cx, body_rect.bottom), (cx, body_rect.bottom + 18), 2)
+    pygame.draw.line(surface, tassel_color, (cx + 4, body_rect.bottom), (cx + 6, body_rect.bottom + 14), 2)
+
+    text_color = (255, 245, 220)
+    rendered = font.render(text, True, text_color)
+    while rendered.get_width() > w - 12 or rendered.get_height() > h - 20:
+        new_size = max(5, font.get_height() - 1)
+        if new_size == font.get_height():
+            break
+        font = pygame.font.Font(font.name, new_size)
+        rendered = font.render(text, True, text_color)
+    surface.blit(rendered, rendered.get_rect(center=(cx, cy + 2)))
+    return target_rect
+
+
+def draw_season_label(
+    surface: pygame.Surface,
+    center_x: int,
+    center_y: int,
+    text: str,
+    font: pygame.font.Font,
+) -> None:
+    """国风艺术字季节水印，低透明度融入背景。"""
+    shadow = font.render(text, True, (90, 110, 80))
+    shadow.set_alpha(28)
+    main = font.render(text, True, (120, 100, 70))
+    main.set_alpha(52)
+    shadow_rect = shadow.get_rect(center=(center_x + 2, center_y + 2))
+    main_rect = main.get_rect(center=(center_x, center_y))
+    surface.blit(shadow, shadow_rect)
+    surface.blit(main, main_rect)

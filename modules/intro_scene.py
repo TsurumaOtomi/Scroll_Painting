@@ -85,14 +85,14 @@ class IntroScene(Scene):
 
         self.text.draw_fading_text(
             surface,
-            "《二十四节气・顺时养心》",
+            "《节气欢乐汇》",
             DESIGN_HEIGHT // 2 - 30,
             title_alpha,
             self.text.large_font,
         )
         self.text.draw_fading_text(
             surface,
-            "跟着四季调节身心情绪",
+            "探寻节气里的传统节日与四时生活",
             DESIGN_HEIGHT // 2 + 40,
             sub_alpha,
             self.text.medium_font,
